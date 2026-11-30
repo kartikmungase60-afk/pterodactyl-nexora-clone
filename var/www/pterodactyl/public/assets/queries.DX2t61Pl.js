@@ -1,0 +1,1 @@
+import{G as e,Hi as t,Vi as n}from"./theme.2UvTuCrK.js";import{t as r}from"./useMutation.CS8F3eE-.js";var i=(e,t)=>({path:{server_uuid:e},body:{signal:t}}),a=(e,t)=>({path:{server_uuid:e},body:{command:t}}),o=()=>r({...n(),onError:t=>e(t,`Unable to send power action`)}),s=()=>r({...t(),onError:t=>e(t,`Unable to send command`)});export{s as i,a as n,o as r,i as t};

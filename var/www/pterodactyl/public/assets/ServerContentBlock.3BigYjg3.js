@@ -1,0 +1,1 @@
+import{r as e}from"./chunk.QTnfLwEv.js";import{B as t}from"./theme.ClHZUEfK.js";import{nt as n}from"./initReactI18next.CFRemz8F.js";import{t as r}from"./jsx-runtime.C-P1bSr0.js";var i=e(r()),a=({title:e,children:r,...a})=>{let o=t();return(0,i.jsx)(n,{title:e&&o?`${o} | ${e}`:e,...a,children:r})};export{a as t};

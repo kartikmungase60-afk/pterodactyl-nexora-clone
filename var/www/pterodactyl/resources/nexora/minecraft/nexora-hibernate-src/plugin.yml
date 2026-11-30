@@ -1,0 +1,8 @@
+name: NexoraHibernate
+main: net.nexora.hibernate.NexoraHibernate
+version: 1.0.0
+author: Pteromarket
+website: https://pteromarket.com
+description: Hibernates this free server while nobody is online. Managed by the hosting panel.
+api-version: '1.13'
+folia-supported: false

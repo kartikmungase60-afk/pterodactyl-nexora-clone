@@ -1,0 +1,1 @@
+import{r as e}from"./chunk.QTnfLwEv.js";import{t}from"./react.DdMT624J.js";import{t as n}from"./jsx-runtime.C-P1bSr0.js";t();var r=e(n());function i({form:e,children:t,...n}){return(0,r.jsx)(`form`,{noValidate:!0,...n,onSubmit:t=>{t.preventDefault(),t.stopPropagation(),e.handleSubmit()},children:t})}export{i as t};

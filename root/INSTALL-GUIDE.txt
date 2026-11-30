@@ -1,0 +1,77 @@
+NEXORA - INSTALL GUIDE
+----------------------
+
+Supported panels
+  Pterodactyl 2.0 (development builds, 2.0.0-beta.1 and beta.2)
+
+Requirements
+  - root access
+  - PHP with sodium and openssl enabled
+  - Node.js 22+ (22.12+ on the 2.0 beta)
+  - curl
+
+
+1. License
+  Your PteroMarket account needs a Nexora license.
+  Bought on BuiltByBit? Open a ticket on https://pteromarket.com with your
+  BuiltByBit username, order / transaction ID and panel address.
+  We move the purchase to your account and it appears in My library.
+
+
+2. Install
+  Check that APP_URL in your panel's .env is the real panel address.
+  The license is tied to it.
+
+  Upload install-nexora.sh to the panel server and run:
+
+    sudo bash install-nexora.sh /var/www/pterodactyl
+
+  The installer shows a link and a confirmation code.
+  Open the link, log in, check the code matches and press Approve.
+  The link works once and is valid for 10 minutes.
+
+  On a new install the PteroMarket team may need to confirm it as well.
+  The installer says so and keeps waiting, don't close it.
+
+  After that it downloads and installs the theme by itself.
+  This takes a few minutes, mostly the frontend build.
+
+  Options
+    --yes           don't ask for confirmation
+    --skip-build    skip npm install and the frontend build
+
+
+3. Update
+  nexora update
+
+  No license key needed, it's saved on the server.
+  nexora status shows your license, panel address and installed version.
+
+
+Common errors
+  No Nexora license found on your account
+    The purchase isn't on your PteroMarket account yet. Open a ticket.
+
+  License revoked / not active
+    Open a ticket.
+
+  Bound to a different panel URL
+    Change the panel address in My library, or fix APP_URL in .env.
+
+  Install link expired
+    Run the installer again for a new link.
+
+  Checksum mismatch / signature not valid
+    Nothing was installed. Run it again. If it keeps happening, open a ticket.
+
+  Could not reach pteromarket.com
+    The server has no internet access, or a firewall is blocking it.
+
+  This panel version is not supported
+    Nexora only runs on Pterodactyl 2.0. Nothing was changed on the panel.
+
+  If the install fails, the log is in storage/logs/nexora-install-*.log
+  inside your panel folder. Attach it to your ticket.
+
+
+Sharing, reselling or leaking the theme or a license is not allowed.

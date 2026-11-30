@@ -1,0 +1,56 @@
+/*
+ * Nexora Premium Pterodactyl V2 Theme - Copyright (c) 2026 Pteromarket, https://pteromarket.com - All rights reserved.
+ * Proprietary software. Licensed, not sold. One license = one panel. See LICENSE.txt.
+ *
+ * Pterodactyl 2.0 beta additions (loaded after nexora.css, only on 2.0 beta panels).
+ * The panel's classic skins keep the Tailwind classes nexora.css styles; these rules cover what is
+ * new on 2.0 beta: the Nexora view layer (nexora/beta) and the `data-ui` / `data-part` attributes.
+ */
+
+/* Extension slots of the top bar and of an area's menu: hidden while no extension uses them. */
+.nx-nav-slots,
+.nx-area-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.nx-nav-slots { padding: 6px 20px 0; }
+.nx-area-slots { width: 100%; max-width: var(--layout-content-width, 1200px); margin: 0 auto; padding: 12px 20px 0; box-sizing: border-box; }
+.nx-nav-slots:empty,
+.nx-area-slots:empty { display: none; }
+
+/* Sign-in pages: the focus target of the panel's skip link and route announcer. */
+.nx-auth-host,
+.nx-auth-host:focus { outline: none; }
+.nx-auth-textbtn {
+    appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+    color: var(--muted-foreground); font: inherit; font-size: 13px; font-weight: 600;
+}
+.nx-auth-textbtn:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Dashboard server cards: the egg image as a layer under the card's content. The row is
+   position: relative and overflow: hidden; isolation keeps the layer above the row's background. */
+[data-ui='ListRow'][data-part='root']:has(.nx-row-image) { isolation: isolate; }
+.nx-row-image {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border-radius: inherit; transition: opacity .15s;
+}
+[data-ui='ListRow'][data-part='root']:hover .nx-row-image { opacity: .85; }
+
+/* The panel's account forms inside the Nexora account cards: without the panel's own card. */
+.nx-bare > h2 { display: none; }
+.nx-bare > [data-ui='Card'][data-part='root'] {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    padding: 0 !important; border-radius: 0 !important;
+}
+
+/* Nexora's links in the panel's admin menu: the panel's item look. */
+a[data-nexora-admin-link] { color: var(--muted-foreground); }
+a[data-nexora-admin-link]:hover { color: var(--foreground); }
+
+/* Panel pages in the Nexora skin, by the 2.0 beta part attributes (same look as nexora.css gives the classes). */
+.nx-skin [data-ui='Card'][data-part='root'] { border-radius: var(--nx-skin-r) !important; border: 1px solid var(--nx-line); }
+.nx-skin [data-ui='Card'][data-part='header'] {
+    border-radius: var(--nx-skin-r) var(--nx-skin-r) 0 0 !important;
+    background: color-mix(in oklab, var(--foreground) 3%, var(--card)) !important;
+}
+.nx-skin [data-ui='Table'][data-part='headerCell'] { color: var(--muted-foreground); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.nx-skin [data-ui='Table'][data-part='row']:hover { background: color-mix(in oklab, var(--primary) 6%, transparent); }
+.nx-skin [data-ui='Button'][data-part='root'] { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600; border-radius: 11px !important; }
+html[data-nexora-layout='sidebar'] .nx-skin [data-ui='PageFooter'][data-part='root'] { display: none; }

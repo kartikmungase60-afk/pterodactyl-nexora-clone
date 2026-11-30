@@ -1,0 +1,1 @@
+import{Ia as e,Wa as t,ba as n}from"./theme.2UvTuCrK.js";var r=()=>{let r=e(),i=t({strict:!1});return{pathname:r.pathname,search:r.search,params:n(i)}};export{r as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./chunk.QTnfLwEv.js";import{t}from"./react.DdMT624J.js";import{l as n,u as r}from"./server.DdO8sc3H.js";var i=e(t()),a=(e,t)=>{let a=n(),o=r(),s=(0,i.useRef)(t);return(0,i.useEffect)(()=>{s.current=t},[t]),(0,i.useEffect)(()=>{let t=e=>s.current(e);return a&&o&&o.addListener(e,t),()=>{o?.removeListener(e,t)}},[e,a,o])};export{a as t};

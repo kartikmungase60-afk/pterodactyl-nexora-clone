@@ -1,0 +1,1 @@
+import{r as e}from"./chunk.QTnfLwEv.js";import{t}from"./jsx-runtime.C-P1bSr0.js";import{t as n}from"./Card.OV3UUO57.js";var r=e(t()),i=({icon:e,title:t,actions:i,children:a,className:o,contentClassName:s})=>(0,r.jsx)(n,{title:t,icon:e,actions:i,className:o,bodyClassName:s,children:a});export{i as t};

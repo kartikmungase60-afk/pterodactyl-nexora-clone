@@ -1,0 +1,1 @@
+import{r as e}from"./chunk.QTnfLwEv.js";import{t}from"./jsx-runtime.C-P1bSr0.js";import{t as n}from"./Tooltip.CfkKSyHQ.js";var r=e(t());function i(e){return(0,r.jsx)(n,{...e})}export{i as t};

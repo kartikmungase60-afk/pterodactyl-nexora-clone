@@ -1,0 +1,1 @@
+import{F as e}from"./theme.2UvTuCrK.js";function t(){let t=e();if(!t)throw Error(`Server views render once their server has loaded.`);return t}export{t};

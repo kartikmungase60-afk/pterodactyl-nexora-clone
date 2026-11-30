@@ -1,0 +1,175 @@
+/*
+ * Nexora Premium Pterodactyl V2 Theme - Copyright (c) 2026 Pteromarket & WajFay, https://pteromarket.com - All rights reserved.
+ * Proprietary software. Licensed, not sold. One license = one panel. Redistribution or resale is prohibited.
+ * nx-wm:f2f5812c23
+ */
+/* Nexora Captcha (1.67.0): the "I am not a robot" page. Colours come from the theme (Theme Editor), the accent can be set in the addon. */
+:root {
+    --cap-acc: var(--nxcap-accent, var(--primary, #7c5cff));
+    --cap-bg: var(--background, #07090f);
+    --cap-fg: var(--foreground, #eef2ff);
+    --cap-card: var(--card, #0d1220);
+    --cap-line: var(--border, #1f2a40);
+    --cap-muted: var(--muted-foreground, #8a94ab);
+    --cap-ok: #22c55e;
+    --cap-bad: #ef4444;
+    --cap-r: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body.nxcap-body {
+    margin: 0; min-height: 100%; background: var(--cap-bg); color: var(--cap-fg);
+    font: 15px/1.55 var(--nx-font, 'Plus Jakarta Sans'), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+button { font: inherit; color: inherit; }
+
+/* ------------------------------------------------------------------ backgrounds */
+.nxcap-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.nxcap-bg i { position: absolute; display: none; border-radius: 50%; filter: blur(70px); opacity: .55; }
+[data-bg='aurora'] .nxcap-bg i { display: block; }
+[data-bg='aurora'] .nxcap-bg i:nth-child(1) { width: 52vmax; height: 52vmax; left: -14vmax; top: -18vmax; background: color-mix(in oklab, var(--cap-acc) 70%, transparent); animation: nxcap-float 18s ease-in-out infinite alternate; }
+[data-bg='aurora'] .nxcap-bg i:nth-child(2) { width: 44vmax; height: 44vmax; right: -12vmax; bottom: -16vmax; background: color-mix(in oklab, #22d3ee 55%, transparent); animation: nxcap-float 22s ease-in-out infinite alternate-reverse; }
+[data-bg='aurora'] .nxcap-bg i:nth-child(3) { width: 30vmax; height: 30vmax; left: 45%; top: 55%; background: color-mix(in oklab, #ec4899 40%, transparent); opacity: .35; animation: nxcap-float 26s ease-in-out infinite alternate; }
+[data-bg='grid'] .nxcap-bg {
+    background:
+        radial-gradient(60% 50% at 50% 35%, color-mix(in oklab, var(--cap-acc) 22%, transparent), transparent 70%),
+        linear-gradient(color-mix(in oklab, var(--cap-fg) 7%, transparent) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, color-mix(in oklab, var(--cap-fg) 7%, transparent) 1px, transparent 1px) 0 0 / 44px 44px;
+    mask-image: radial-gradient(80% 70% at 50% 40%, #000, transparent);
+}
+[data-bg='image'] .nxcap-bg { background: var(--nxcap-image) center / cover no-repeat; }
+[data-bg='image'] .nxcap-bg::after { content: ''; position: absolute; inset: 0; background: color-mix(in oklab, var(--cap-bg) 72%, transparent); backdrop-filter: blur(6px); }
+@keyframes nxcap-float { to { transform: translate(6vmax, 4vmax) scale(1.08); } }
+
+/* ------------------------------------------------------------------ layout */
+.nxcap { position: relative; z-index: 1; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: 32px 16px; }
+.nxcap-card {
+    width: min(460px, 100%); padding: 34px 32px 26px; border: 1px solid var(--cap-line); border-radius: var(--cap-r);
+    background: color-mix(in oklab, var(--cap-card) 88%, transparent); backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 40px 90px -40px rgb(0 0 0 / .75), 0 0 0 1px color-mix(in oklab, var(--cap-fg) 3%, transparent) inset;
+    animation: nxcap-in .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes nxcap-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.nxcap-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+.nxcap-logo img { width: 44px; height: 44px; object-fit: contain; border-radius: 12px; }
+.nxcap-logo span { font-size: 17px; font-weight: 750; letter-spacing: -.01em; }
+.nxcap h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; letter-spacing: -.025em; }
+.nxcap-lead { margin: 0 0 24px; color: var(--cap-muted); font-size: 14.5px; }
+
+/* split: brand panel left, card right */
+[data-style='split'] .nxcap { padding: 0; }
+.nxcap-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); width: 100%; min-height: 100vh; min-height: 100dvh; }
+.nxcap-brand {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 44px 52px; overflow: hidden;
+    background: linear-gradient(160deg, color-mix(in oklab, var(--cap-acc) 55%, #05060c), #05060c 70%);
+    color: #fff;
+}
+.nxcap-brand::before { content: ''; position: absolute; inset: 0; background: var(--nxcap-image, none) center / cover; opacity: .28; mix-blend-mode: luminosity; }
+.nxcap-brand > * { position: relative; }
+.nxcap-brand h2 { margin: 0; max-width: 420px; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -.035em; }
+.nxcap-brand p { max-width: 400px; margin: 14px 0 0; color: rgb(255 255 255 / .75); }
+.nxcap-brand .nxcap-logo span { color: #fff; }
+.nxcap-shield { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgb(255 255 255 / .7); }
+.nxcap-side { display: grid; place-items: center; padding: 40px 24px; }
+[data-style='split'] .nxcap-card { border: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+@media (max-width: 860px) {
+    .nxcap-split { grid-template-columns: 1fr; }
+    .nxcap-brand { padding: 30px 24px 34px; min-height: 0; gap: 26px; }
+    .nxcap-brand h2 { font-size: 26px; }
+    .nxcap-brand .nxcap-shield { display: none; }
+}
+
+/* minimal: just the box */
+[data-style='minimal'] .nxcap-card { width: min(400px, 100%); padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; text-align: center; }
+[data-style='minimal'] .nxcap-logo { justify-content: center; margin-bottom: 18px; }
+[data-style='minimal'] .nxcap h1 { font-size: 20px; }
+[data-style='minimal'] .nxcap-lead { font-size: 13.5px; }
+
+/* ------------------------------------------------------------------ the widget */
+.nxcap-box {
+    position: relative; border: 1px solid var(--cap-line); border-radius: 16px; background: color-mix(in oklab, var(--cap-bg) 55%, var(--cap-card));
+    text-align: left; overflow: hidden; transition: border-color .25s, box-shadow .25s;
+}
+.nxcap-box.is-ok { border-color: color-mix(in oklab, var(--cap-ok) 60%, var(--cap-line)); box-shadow: 0 0 0 4px color-mix(in oklab, var(--cap-ok) 14%, transparent); }
+.nxcap-box.is-bad { border-color: color-mix(in oklab, var(--cap-bad) 60%, var(--cap-line)); animation: nxcap-shake .4s; }
+@keyframes nxcap-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.nxcap-row { display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 14px 16px; }
+.nxcap-check {
+    position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; cursor: pointer;
+    border: 2px solid color-mix(in oklab, var(--cap-fg) 30%, transparent); border-radius: 9px; background: color-mix(in oklab, var(--cap-fg) 4%, transparent);
+    transition: border-color .2s, background .2s, transform .15s;
+}
+.nxcap-check:hover { border-color: var(--cap-acc); }
+.nxcap-check:active { transform: scale(.92); }
+.nxcap-check:focus-visible { outline: 3px solid color-mix(in oklab, var(--cap-acc) 55%, transparent); outline-offset: 3px; }
+.nxcap-check[disabled] { cursor: default; }
+.nxcap-check svg { width: 20px; height: 20px; }
+.nxcap-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid color-mix(in oklab, var(--cap-acc) 25%, transparent); border-top-color: var(--cap-acc); animation: nxcap-rot .7s linear infinite; }
+@keyframes nxcap-rot { to { transform: rotate(360deg); } }
+.nxcap-check.is-ok { border-color: var(--cap-ok); background: color-mix(in oklab, var(--cap-ok) 16%, transparent); }
+.nxcap-check.is-ok path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: nxcap-draw .45s .05s ease-out forwards; }
+@keyframes nxcap-draw { to { stroke-dashoffset: 0; } }
+.nxcap-check.is-busy { border-color: transparent; background: transparent; }
+.nxcap-label { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 650; cursor: pointer; user-select: none; }
+.nxcap-label small { display: block; margin-top: 1px; color: var(--cap-muted); font-size: 12px; font-weight: 500; }
+.nxcap-mark { flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--cap-muted); font-size: 9.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; line-height: 1.1; text-align: center; }
+.nxcap-mark svg { width: 30px; height: 30px; }
+.nxcap-pow { position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--p, 0) * 100%); background: var(--cap-acc); opacity: .7; transition: width .3s, opacity .4s; }
+.nxcap-pow.is-done { opacity: 0; }
+
+/* picture step */
+.nxcap-img { padding: 0 16px 16px; animation: nxcap-in .35s both; }
+.nxcap-img-head { display: flex; align-items: center; gap: 12px; margin: 2px 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--cap-acc); color: #fff; }
+.nxcap-img-head b { display: block; font-size: 16px; letter-spacing: -.01em; }
+.nxcap-img-head small { display: block; opacity: .85; font-size: 12px; }
+.nxcap-img-head svg { flex: none; width: 34px; height: 34px; }
+.nxcap-grid { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #0b0f1c center / 100% 100% no-repeat; user-select: none; }
+.nxcap-grid button { position: absolute; width: 33.333%; height: 33.333%; padding: 0; border: 0; background: transparent; cursor: pointer; transition: background .15s; }
+.nxcap-grid button:hover { background: rgb(255 255 255 / .06); }
+.nxcap-grid button:focus-visible { outline: 3px solid var(--cap-acc); outline-offset: -3px; }
+.nxcap-grid button[aria-pressed='true'] { background: color-mix(in oklab, var(--cap-acc) 28%, transparent); box-shadow: inset 0 0 0 3px var(--cap-acc); }
+.nxcap-grid button[aria-pressed='true']::after {
+    content: ''; position: absolute; top: 6px; left: 6px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--cap-acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.nxcap-grid.is-loading::after { content: ''; position: absolute; inset: 0; background: rgb(5 6 12 / .55); }
+.nxcap-img-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.nxcap-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 11px; cursor: pointer;
+    border: 1px solid var(--cap-line); background: transparent; font-size: 14px; font-weight: 650; transition: background .2s, transform .15s, opacity .2s;
+}
+.nxcap-btn:hover { background: color-mix(in oklab, var(--cap-fg) 6%, transparent); }
+.nxcap-btn:active { transform: scale(.97); }
+.nxcap-btn.is-pri { margin-left: auto; border-color: transparent; background: var(--cap-acc); color: #fff; }
+.nxcap-btn.is-pri:hover { background: color-mix(in oklab, var(--cap-acc) 88%, #fff); }
+.nxcap-btn[disabled] { opacity: .5; cursor: default; }
+.nxcap-btn svg { width: 16px; height: 16px; }
+.nxcap-msg { min-height: 20px; margin: 12px 2px 0; font-size: 13px; font-weight: 600; }
+.nxcap-msg.is-bad { color: var(--cap-bad); }
+.nxcap-msg.is-ok { color: var(--cap-ok); }
+
+.nxcap-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; color: var(--cap-muted); font-size: 12px; }
+.nxcap-foot span { display: inline-flex; align-items: center; gap: 6px; }
+.nxcap-foot svg { width: 14px; height: 14px; }
+[data-style='minimal'] .nxcap-foot { justify-content: center; flex-wrap: wrap; }
+
+/* blocked / scripts */
+.nxcap-stop { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 18px; border-radius: 16px; background: color-mix(in oklab, var(--cap-bad) 15%, transparent); color: var(--cap-bad); }
+.nxcap-stop svg { width: 30px; height: 30px; }
+
+/* light mode */
+html[data-nx-mode='light'] .nxcap-card { box-shadow: 0 30px 70px -36px rgb(15 23 42 / .35); }
+html[data-nx-mode='light'] .nxcap-grid { background-color: #e5e7eb; }
+
+@media (max-width: 480px) {
+    .nxcap-card { padding: 26px 20px 20px; border-radius: 18px; }
+    .nxcap h1 { font-size: 21px; }
+    .nxcap-row { gap: 12px; padding: 12px; }
+    .nxcap-mark span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nxcap-bg i, .nxcap-card, .nxcap-img { animation: none; } }
+
+/* split: the brand side already shows the title and text */
+[data-style='split'] .nxcap-card > h1, [data-style='split'] .nxcap-card > .nxcap-lead { display: none; }
+[data-style='minimal'] .nxcap-stop { margin-left: auto; margin-right: auto; }

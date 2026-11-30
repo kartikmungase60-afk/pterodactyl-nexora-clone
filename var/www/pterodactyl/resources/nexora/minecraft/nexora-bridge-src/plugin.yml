@@ -1,0 +1,8 @@
+name: NexoraBridge
+main: net.nexora.bridge.NexoraBridge
+version: 1.0.0
+author: Pteromarket
+website: https://pteromarket.com
+description: Live player positions, IP addresses and clients for the Nexora panel's Players Manager.
+api-version: '1.13'
+folia-supported: false

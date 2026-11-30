@@ -1,0 +1,1 @@
+import{t as e}from"./dayjs.CSMf7jLT.js";function t(t,n){return e(t).format(n)}function n(t){return e(t).fromNow()}export{n,t};

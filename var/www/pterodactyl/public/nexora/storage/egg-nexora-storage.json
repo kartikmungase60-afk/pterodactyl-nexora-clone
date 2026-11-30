@@ -1,0 +1,31 @@
+{
+    "_comment": "Nexora Storage egg (Theme Editor -> Addons -> Storage Hosting). Import in Admin -> Nests -> Import Egg.",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-11-18T08:00:00+00:00",
+    "name": "Nexora Storage",
+    "author": "support@pteromarket.com",
+    "description": "Storage box for the Nexora Storage Hosting addon. No game runs here: customers upload and download their files over SFTP and the web uploader, which Wings serves even while the server is offline. Starting it only keeps an idle shell open.",
+    "features": null,
+    "docker_images": {
+        "Debian": "ghcr.io/pterodactyl/yolks:debian"
+    },
+    "file_denylist": [],
+    "startup": "echo \"Nexora Storage is ready. Connect over SFTP or use the Storage page.\"; while true; do sleep 3600; done",
+    "config": {
+        "files": "{}",
+        "startup": "{\r\n    \"done\": \"Nexora Storage is ready\"\r\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\n# Nexora Storage: nothing to download, only a welcome file.\nmkdir -p /mnt/server\ncd /mnt/server\nif [ ! -f README.txt ]; then\n  printf 'Welcome to your storage box.\\n\\nUpload files with the Storage page of the panel or connect over SFTP\\n(address, port and username are on the Storage page; the password is your panel password).\\n' > README.txt\nfi\necho \"Storage box ready.\"\n",
+            "container": "ghcr.io/pterodactyl/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": []
+}

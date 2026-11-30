@@ -1,0 +1,1 @@
+function e(e,t,n){let r=new Set(t);return[...new Set(e.filter(e=>!n.has(e))),...[...n].filter(e=>r.has(e))]}function t(e,t,n){if(n)return[...new Set([...e,...t])];let r=new Set(t);return e.filter(e=>!r.has(e))}var n=(e,t)=>Object.entries(t).map(([t,n])=>({permission:`${e}.${t}`,key:t,description:n}));export{e as n,t as r,n as t};
